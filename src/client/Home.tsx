@@ -4,7 +4,7 @@
 
 import { useMemo, useState } from "react";
 import type { BaseView, GameMode } from "../core";
-import { modes } from "../modes";
+import { modes, unlisted } from "../modes";
 import { modeUIs } from "../modes/ui";
 import { parseGameInput } from "./gameLink";
 import { randomId } from "./identity";
@@ -41,9 +41,11 @@ export function Home({ name, onNameChange }: { name: string; onNameChange: (name
         <section>
           <h2>Choisissez un mode</h2>
           <div className="mode-grid">
-            {Object.values(modes).map((mode) => (
-              <ModeCard key={mode.id} mode={mode} disabled={!name} onPlay={(solo) => createGame(mode.id, solo)} />
-            ))}
+            {Object.values(modes)
+              .filter((mode) => !unlisted.has(mode.id))
+              .map((mode) => (
+                <ModeCard key={mode.id} mode={mode} disabled={!name} onPlay={(solo) => createGame(mode.id, solo)} />
+              ))}
           </div>
         </section>
 
