@@ -2,7 +2,7 @@
 
 A platform of chessboard-based game modes invented by my uncle. 1v1 multiplayer, in the browser.
 
-Public name: **Jeux de tonton** (page title, home screen, link previews). `uncle-chess` stays the repository, package and Worker name.
+Public name: **Jeux de ton et tonton** (page title, home screen, link previews), since 2026-11-30 (before: "Jeux de tonton", see [`history/2026-11-30-site-name.md`](../history/2026-11-30-site-name.md)). `uncle-chess` stays the repository, package and Worker name.
 
 ## Language
 

@@ -90,6 +90,10 @@ button.link {
 
 /* Home and invite screens */
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .home {
   min-height: 100dvh;
   background: repeating-conic-gradient(var(--checker) 0 25%, transparent 0 50%) 0 0 / 64px 64px;

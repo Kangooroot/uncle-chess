@@ -15,6 +15,12 @@ export const modes: Record<string, GameMode<unknown, unknown, BaseView>> = {
 
 export const defaultMode = classic;
 
+/**
+ * Modes left off the home screen: still playable from a link
+ * (`/g/<id>?mode=<mode>`), and their games keep working.
+ */
+export const unlisted: ReadonlySet<string> = new Set([french.id]);
+
 /** The mode with that id, or `null`. Safe with untrusted ids ("__proto__", "toString"…). */
 export function findMode(id: unknown): GameMode<unknown, unknown, BaseView> | null {
   return typeof id === "string" && Object.hasOwn(modes, id) ? modes[id] : null;

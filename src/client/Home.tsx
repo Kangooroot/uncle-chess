@@ -4,7 +4,7 @@
 
 import { useMemo, useState } from "react";
 import type { BaseView, GameMode } from "../core";
-import { modes } from "../modes";
+import { modes, unlisted } from "../modes";
 import { modeUIs } from "../modes/ui";
 import { parseGameInput } from "./gameLink";
 import { randomId } from "./identity";
@@ -41,9 +41,11 @@ export function Home({ name, onNameChange }: { name: string; onNameChange: (name
         <section>
           <h2>Choisissez un mode</h2>
           <div className="mode-grid">
-            {Object.values(modes).map((mode) => (
-              <ModeCard key={mode.id} mode={mode} disabled={!name} onPlay={(solo) => createGame(mode.id, solo)} />
-            ))}
+            {Object.values(modes)
+              .filter((mode) => !unlisted.has(mode.id))
+              .map((mode) => (
+                <ModeCard key={mode.id} mode={mode} disabled={!name} onPlay={(solo) => createGame(mode.id, solo)} />
+              ))}
           </div>
         </section>
 
@@ -82,7 +84,8 @@ function Hero() {
   return (
     <header className="hero">
       <h1>
-        <span aria-hidden="true">♞</span> Jeux de tonton
+        {/* On narrow screens the title breaks before "et tonton", never inside it. */}
+        <span aria-hidden="true">♞</span> Jeux de ton <span className="nowrap">et tonton</span>
       </h1>
       <p>Des variantes d'échecs inventées par tonton, à jouer à deux.</p>
     </header>

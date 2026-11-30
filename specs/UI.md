@@ -10,6 +10,7 @@ Decided on 2026-10-11 (see [`history/2026-10-11-home-screen.md`](../history/2026
 - **Nickname**: asked once, then shown as "Vous jouez en tant que <pseudo>" with a "Changer" button. Without a nickname, the play buttons are disabled.
 - **Mode cards**: one card per mode of the registry, with a static preview of its start position (`mode.view(mode.setup(), "w")`, drawn with the mode's `ModeUI`), its name, its description and a "Jouer" button that creates the game directly. A "Solo" button creates a solo game, where the player holds both sides. Phones: thumbnail beside the text; wider screens: centred grid, thumbnail above the text.
 - **Mode order**: Tourcoing chess, French chess, classic chess, then the modes to come (decided on 2026-11-06).
+- **Unlisted modes**: a mode can be left off the home screen (`unlisted` in `src/modes/index.ts`) while staying registered: it is still playable from a link (`/g/<id>?mode=<mode>`, plus `&solo` for a solo game), and games already started keep working. French chess is unlisted since 2026-11-30 (see [`history/2026-11-30-french-chess-unlisted.md`](../history/2026-11-30-french-chess-unlisted.md)).
 - **Join**: a field takes a game link or its bare code (the id after `/g/`).
 
 ## Invite
