@@ -84,7 +84,8 @@ function Hero() {
   return (
     <header className="hero">
       <h1>
-        <span aria-hidden="true">♞</span> Jeux de tonton
+        {/* On narrow screens the title breaks before "et tonton", never inside it. */}
+        <span aria-hidden="true">♞</span> Jeux de ton <span className="nowrap">et tonton</span>
       </h1>
       <p>Des variantes d'échecs inventées par tonton, à jouer à deux.</p>
     </header>
